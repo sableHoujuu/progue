@@ -5,28 +5,10 @@ import tcod.context
 import tcod.console
 import tcod.event
 import tcod.tileset
-import attrs
 
-@attrs.define()
-class ExampleState:
-    player_x: int
-    player_y: int
-
-    def on_draw(self, console: tcod.console.Console) -> None:
-        console.print(self.player_x, self.player_y, "@")
-
-    def on_event(self, event: tcod.event.Event) -> None:
-        match event:
-            case tcod.event.Quit():
-                raise SystemExit
-            case tcod.event.KeyDown(sym=tcod.event.KeySym.DOWN):
-                self.player_y += 1
-            case tcod.event.KeyDown(sym=tcod.event.KeySym.UP):
-                self.player_y -= 1
-            case tcod.event.KeyDown(sym=tcod.event.KeySym.LEFT):
-                self.player_x -= 1
-            case tcod.event.KeyDown(sym=tcod.event.KeySym.RIGHT):
-                self.player_x += 1
+import g
+import game.states
+import game.world_tools
 
 
 def main() -> None:
@@ -35,12 +17,13 @@ def main() -> None:
     )
     tileset += tcod.tileset.procedural_block_elements(shape=tileset.tile_shape)
     console = tcod.console.Console(80, 50)
-    state = ExampleState(player_x=console.width // 2, player_y=console.height // 2)
-    with tcod.context.new(tileset=tileset) as context:
+    g.world = game.world_tools.new_world()
+    state = game.states.InGame()
+    with tcod.context.new(tileset=tileset) as g.context:
         while True:
             console.clear()
             state.on_draw(console)
-            context.present(console)
+            g.context.present(console)
             for event in tcod.event.wait():
                 state.on_event(event)
 
