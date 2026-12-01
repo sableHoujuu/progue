@@ -6,6 +6,7 @@ import tcod.event
 import tcod.tileset
 
 import g
+import game.constants
 import game.states
 import game.world_tools
 
@@ -15,7 +16,7 @@ def main() -> None:
         "assets/Alloy_curses_12x12.png", columns=16, rows=16, charmap=tcod.tileset.CHARMAP_CP437
     )
     tileset += tcod.tileset.procedural_block_elements(shape=tileset.tile_shape)
-    console = tcod.console.Console(80, 50)
+    console = tcod.console.Console(game.constants.CONSOLE_SIZE_X, game.constants.CONSOLE_SIZE_Y)
     g.world = game.world_tools.new_world()
     state = game.states.InGame()
     with tcod.context.new(tileset=tileset) as g.context:

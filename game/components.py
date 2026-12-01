@@ -20,6 +20,22 @@ class Position:
         x, y = direction
         return self.__class__(self.x + x, self.y + y)
 
+    def __sub__(self, direction: tuple[int, int]) -> Self:
+        """Subtract a vector from this position."""
+        x, y = direction
+        return self.__class__(self.x - x, self.y - y)
+
+    def __ge__(self, position: tuple[int, int]) -> bool:
+        """Returns true if self.x >= x, or self.y >= y."""
+        x, y = position
+        return bool(self.x >= x or self.y >= y)
+
+    def __le__(self, position: tuple[int, int]) -> bool:
+        """Returns true if self.x <= x, or self.y <= y."""
+        x, y = position
+        return bool(self.x <= x or self.y <= y)
+
+
 @tcod.ecs.callbacks.register_component_changed(component=Position)
 def on_position_changed(entity: Entity, old: Position | None, new: Position | None) -> None:
     """Mirror position components as a tag."""
