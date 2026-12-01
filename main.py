@@ -1,5 +1,4 @@
 from __future__ import annotations
-from doctest import Example
 
 import tcod.context
 import tcod.console
