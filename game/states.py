@@ -33,7 +33,7 @@ class InGame:
             # the array is in C row-major memory order for some reason, so we do yx instead of xy
 
         if text := g.world[None].components.get(("Text", str)):
-            console.print(x=0, y=console.height - 1, string=text, fg=(255,255,255), bg=(0,0,0))
+            console.print(x=0, y=console.height - 1, text=text, fg=(255,255,255), bg=(0,0,0))
 
     def on_event(self, event: tcod.event.Event) -> None:
         (player,) = g.world.Q.all_of(tags=[IsPlayer])
